@@ -22,7 +22,7 @@ import-csv:
 
 
 migrate:
-	supabase db push
+	supabase db push --remote
 
 revert:
 	psql "$(SUPABASE_DB_URL)" -f supabase/revert/$(shell ls supabase/revert | tail -1)

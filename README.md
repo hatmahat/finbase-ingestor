@@ -123,7 +123,7 @@ The schema lives in `supabase/migrations/` (managed via Supabase CLI). Core tabl
 
 - **`transactions`** — the ledger; every row is one transaction. `fingerprint` is UNIQUE for dedup. References `import_id` for batch tracking.
 - **`wallets`** — accounts (BCA Leisure, BRI Credit Card, Mandiri Opr. Cash, etc.)
-- **`categories`** / **`category_groups`** — 50-category taxonomy (Food, Coffee, Investment, Salary…)
+- **`categories`** / **`category_groups`** — 50-category taxonomy (Food, Coffee, Investment, Salary…); `categories.is_baseline` flags baseline spend for the dashboard
 - **`wallet_types`** / **`wallet_institutions`** / **`currencies`** — lookup tables
 - **`securities`** / **`holdings`** — investment positions (Nanovest, GoTrade). Unique constraint on `(wallet_id, ticker)`.
 - **`imports`** — tracks CSV/PDF import batches with metadata

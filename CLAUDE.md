@@ -111,7 +111,7 @@ Schema managed via `supabase/migrations/` (Supabase CLI). Normalized design — 
 **Core tables**
 - `transactions` — the ledger; every row is one transaction. `status` ∈ `{pending, approved, rejected}`. `fingerprint` is `UNIQUE`. `model_confidence` 0–1. References `import_id` for tracking batch imports.
 - `wallets` — accounts (BCA Leisure, BRI Credit Card, Mandiri Opr. Cash, etc.). References `wallet_types`, `wallet_institutions`, `currencies`.
-- `categories` / `category_groups` — 50-category taxonomy; each category belongs to one group.
+- `categories` / `category_groups` — 50-category taxonomy; each category belongs to one group. `categories.is_baseline` (default false) marks baseline spend for the dashboard's Monthly Outflows chart.
 - `imports` — tracks CSV/PDF import batches with metadata (source_file, import_type, status).
 
 **Lookup tables**
