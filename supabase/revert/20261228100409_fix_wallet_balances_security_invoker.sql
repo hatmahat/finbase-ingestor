@@ -1,0 +1,1 @@
+-- Intentionally does nothing: turning security_invoker off would let the view bypass RLS.
